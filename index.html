@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Localizador de Número Telefônico</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      width: 90%;
+      max-width: 420px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 22px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 15px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    button {
+      background-color: #007bff;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    #resultado {
+      margin-top: 20px;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📍 Localizador de Número Telefônico</h1>
+    <input
+      type="text"
+      id="phoneInput"
+      placeholder="Digite o número (ex: +55 11 91234-5678)"
+    />
+    <button onclick="localizarNumero()">Localizar</button>
+    <div id="resultado"></div>
+  </div>
+
+  <script>
+    const ddis = {
+      '55': '🇧🇷 Brasil',
+      '1': '🇺🇸 Estados Unidos / Canadá',
+      '44': '🇬🇧 Reino Unido',
+      '351': '🇵🇹 Portugal',
+      // Adicione mais se quiser
+    };
+
+    const ddds = {
+      '11': 'São Paulo - SP',
+      '21': 'Rio de Janeiro - RJ',
+      '31': 'Belo Horizonte - MG',
+      '41': 'Curitiba - PR',
+      '71': 'Salvador - BA',
+      '81': 'Recife - PE',
+      '85': 'Fortaleza - CE',
+      '62': 'Goiânia - GO',
+      '98': 'São Luís - MA',
+      // Adicione mais DDDs conforme necessário
+    };
+
+    function localizarNumero() {
+      const input = document.getElementById("phoneInput").value.trim();
+      const resultado = document.getElementById("resultado");
+
+      // Pegar DDI e DDD com regex
+      const match = input.match(/^\+?(\d{1,3})\s?(\d{2})?/);
+
+      if (!match) {
+        resultado.innerHTML = `<p style="color: red;">❌ Número inválido!</p>`;
+        return;
+      }
+
+      const ddi = match[1];
+      const ddd = match[2];
+
+      const pais = ddis[ddi] || "🌐 País desconhecido";
+      const estado = ddd ? (ddds[ddd] || "📍 Estado/cidade desconhecida") : "📍 DDD não informado";
+
+      resultado.innerHTML = `
+        <p><strong>País:</strong> ${pais}</p>
+        <p><strong>Estado/Cidade:</strong> ${estado}</p>
+      `;
+    }
+  </script>
+</body>
+</html>
